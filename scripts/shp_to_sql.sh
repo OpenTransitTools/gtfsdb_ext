@@ -27,7 +27,7 @@ function shp2pg() {
     file_base_name=${file_name%%.shp}            # 'service_district'
     parent_dir=$(basename "$(dirname "$s")")     # 'trimet' - e.g., dir name containing the .shp file
 
-    if [ $parent_dir != $shp_base_name ]; then
+    if [ "$parent_dir" != "$shp_base_name" ]; then
       schema=$parent_dir
       docker_shp_dir="/shp/${parent_dir}"        # '/shp/trimet'
       out_dir=$SHP_DIR/$parent_dir               # '~/shp/trimet'
@@ -42,5 +42,4 @@ function shp2pg() {
 }
 
 
-shp2pg "$SHP_DIR/*.shp"     # etl all .shp files that will go into common schema ('current')
 shp2pg "$SHP_DIR/*/*.shp"   # etl the agency-specific .shp files, which will go in <agency> schema

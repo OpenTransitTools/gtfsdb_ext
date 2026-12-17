@@ -10,7 +10,7 @@ LOADDIR=`dirname $0`
 
 effective_date=${1:-"today"}
 required_feed=${2:-"TRIMET"}
-#:''
+
 # make dir for shared stops data, etc...
 ext_data_dir="${LOADDIR}/../data/${required_feed,,}"
 if [ ! $ext_data_dir ]; then
@@ -39,12 +39,7 @@ if [ -f $chk ]; then
   make_schema "current"
   load_schemas
 
-  echo "step 3: grab and load the shape (.sql) files, ala the trimet rail dashed-lines"
-  echo "******************************************************************************"
-  get_shps
-  load_shps
-
-  echo "step 4: load gtfs feeds into gtfsdb (run from gtfsdb_ext/ home dir)"
+  echo "step 3: load gtfs feeds into gtfsdb (run from gtfsdb_ext/ home dir)"
   echo "*******************************************************************"
   cd $LOADDIR/../
   for f in ${GTFS_DIR}/*gtfs.zip
@@ -72,6 +67,14 @@ if [ -f $chk ]; then
   done
   cd -
   echo; echo;
+
+  echo "step 4: grab and load the shape (.sql) files, ala the trimet rail dashed-lines"
+  echo "******************************************************************************"
+  get_shps
+  load_shps
+  $LOADDIR/shp_to_sql.sh
+  $LOADDIR/shp_sql_load.sh
+  echo
 
   echo "step 5: load the shared stops data "
   echo "***********************************************************************"
